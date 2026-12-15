@@ -31,7 +31,7 @@ jobs:
           current_version=$(cat build/version_$version_short)
           current_version_short=$(echo "$current_version" | cut -dp -f2)
 
-          latest_version_short=$(curl -s https://hub.docker.com/v2/repositories/$image/tags\?page_size\=1000 | jq -r '.results[].name' | grep "$version"p | cut -dp -f2 | sort -V | tail -n 1)
+          latest_version_short=$(curl -s https://hub.docker.com/v2/repositories/$image/tags\?page_size\=1000 | jq -r '.results[].name' | grep -E "^${version//./\\.}p[0-9]+$" | cut -dp -f2 | sort -V | tail -n 1)
           latest_version=$(echo "${version}p${latest_version_short}")
 
           if (( "$latest_version_short" > "$current_version_short" )); then
